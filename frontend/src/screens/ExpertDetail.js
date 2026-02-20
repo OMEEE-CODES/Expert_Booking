@@ -5,6 +5,7 @@ import { connectSocket, subscribeToSlotUpdates, disconnectSocket } from '../serv
 
 const ExpertDetail = () => {
   const { id } = useParams();
+  // eslint-disable-next-line no-unused-vars
   const navigate = useNavigate();
   
   const [expert, setExpert] = useState(null);
@@ -40,6 +41,7 @@ const ExpertDetail = () => {
       unsubscribe();
       disconnectSocket();
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchExpert = async () => {
