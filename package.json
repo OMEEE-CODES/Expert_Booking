@@ -1,0 +1,13 @@
+{
+  "name": "expert-booking-system",
+  "version": "1.0.0",
+  "description": "Real-Time Expert Session Booking System",
+  "scripts": {
+    "postinstall": "cd backend && npm install && cd ../frontend && npm install && npm run build",
+    "start": "cd backend && node server-mock.js",
+    "build": "cd frontend && npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

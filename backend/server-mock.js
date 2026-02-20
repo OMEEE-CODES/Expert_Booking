@@ -2,6 +2,7 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
+const path = require('path');
 
 const mockDB = require('./config/mockData');
 
@@ -16,6 +17,9 @@ const io = new Server(server, {
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from React build
+app.use(express.static(path.join(__dirname, '../frontend/build')));
 
 // Socket.io
 io.on('connection', (socket) => {
@@ -80,11 +84,17 @@ app.get('/api/bookings', (req, res) => {
   res.json(mockDB.getBookingsByEmail(email));
 });
 
+// Handle React routing, return all requests to React app
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'));
+});
+
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log('================================');
-  console.log('🚀 MOCK SERVER RUNNING!');
+  console.log('🚀 SERVER RUNNING!');
   console.log('📱 No MongoDB required!');
   console.log(`🔌 API: http://localhost:${PORT}/api`);
+  console.log(`🌐 Web: http://localhost:${PORT}`);
   console.log('================================');
 });

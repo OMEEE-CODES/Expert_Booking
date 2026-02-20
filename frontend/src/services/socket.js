@@ -1,14 +1,24 @@
 import { io } from 'socket.io-client';
 
-const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || 'http://localhost:5000';
-
 let socket = null;
 
 export const connectSocket = () => {
   if (!socket) {
-    socket = io(SOCKET_URL);
+    // Use relative URL for same-origin deployment
+    const socketUrl = process.env.REACT_APP_SOCKET_URL || window.location.origin;
+    socket = io(socketUrl);
   }
   return socket;
+};
+
+export const subscribeToSlotUpdates = (callback) => {
+  if (!socket) connectSocket();
+  
+  socket.on('slotBooked', callback);
+  
+  return () => {
+    socket.off('slotBooked', callback);
+  };
 };
 
 export const disconnectSocket = () => {
@@ -18,10 +28,4 @@ export const disconnectSocket = () => {
   }
 };
 
-export const getSocket = () => socket;
-
-export const subscribeToSlotUpdates = (callback) => {
-  const s = connectSocket();
-  s.on('slotBooked', callback);
-  return () => s.off('slotBooked', callback);
-};
+export default socket;
